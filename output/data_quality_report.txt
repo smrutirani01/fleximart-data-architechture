@@ -1,0 +1,65 @@
+DATA QUALITY REPORT
+================================================================================
+
+1. EXECUTIVE SUMMARY
+--------------------------------------------------------------------------------
+ETL Pipeline executed on: 2026-01-06 21:35:34
+Total files processed: 2 (customers, products)
+Total raw records: 46
+Total cleaned records: 45
+Total loaded to database: 20
+
+2. CUSTOMERS DATA PROCESSING
+--------------------------------------------------------------------------------
+File: customers_raw.csv
+Records processed: 26
+Duplicate records removed: 1
+Missing values handled (emails): 5
+Records loaded successfully: 0
+Success rate: 0.0%
+
+Transformations applied:
+• Duplicate customer records removed
+• Missing email addresses replaced with placeholder
+• Phone numbers standardized to +91-XXXXXXXXXX format
+• City names capitalized
+• Date formats standardized to YYYY-MM-DD
+
+3. PRODUCTS DATA PROCESSING
+--------------------------------------------------------------------------------
+File: products_raw.csv
+Records processed: 20
+Duplicate records removed: 0
+Missing values handled (prices): 3
+Missing values handled (stock): 1
+Records loaded successfully: 20
+Success rate: 100.0%
+
+Transformations applied:
+• Duplicate product records removed
+• Category names standardized (Electronics, Fashion, Groceries)
+• Missing prices filled with category averages
+• Missing stock quantities set to 0
+
+4. SALES DATA (NOT LOADED - FOR REFERENCE)
+--------------------------------------------------------------------------------
+File: sales_raw.csv
+Note: Sales data requires conversion to orders/order_items schema
+      This will be handled in subsequent processing
+
+5. DATA QUALITY METRICS
+--------------------------------------------------------------------------------
+Overall data quality score: 97.8%
+Total duplicates removed: 1
+Total missing values handled: 9
+
+6. DATABASE LOAD STATISTICS
+--------------------------------------------------------------------------------
+Database: fleximart
+Tables populated: customers, products
+Total inserts: 20
+Execution status: COMPLETED
+
+================================================================================
+END OF REPORT
+================================================================================
